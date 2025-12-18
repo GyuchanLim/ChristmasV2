@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 WORST CHRISTMAS EVER 🎄</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="snow-container"></div>
+    
+    <header class="header">
+        <h1 class="title" onclick="shakeScreen()">🎅 MERRY CHRISTMAS!!! 🎅</h1>
+        <marquee class="annoying-marquee" onclick="playSound('ho-ho-ho')">
+            🎄 HO HO HO! CLICK EVERYTHING! 🎄 WORST WEBSITE EVER! 🎄 MERRY CHRISTMAS! 🎄
+        </marquee>
+    </header>
+
+    <nav class="nav">
+        <button class="nav-btn" onclick="flashColors(); playSound('jingle')">🎁 GIFTS</button>
+        <button class="nav-btn" onclick="spinPage(); playSound('sleigh')">🛷 SANTA'S SLEIGH</button>
+        <button class="nav-btn" onclick="makeItSnow(); playSound('wind')">❄️ SNOW</button>
+        <button class="nav-btn" onclick="partyMode(); playSound('party')">🎉 PARTY MODE</button>
+    </nav>
+
+    <main class="main">
+        <section class="hero" onclick="randomChaos()">
+            <h2 class="hero-title">WELCOME TO THE WORST CHRISTMAS SITE!</h2>
+            <p class="hero-text">Click anywhere for MAXIMUM ANNOYANCE! 🎄</p>
+            <div class="santa-dance">🎅</div>
+        </section>
+
+        <section class="content">
+            <div class="card" onclick="bounceCard(this); playSound('bell')">
+                <h3>🎁 Terrible Gift Ideas</h3>
+                <ul>
+                    <li onclick="changeBackground()">Socks with holes 🧦</li>
+                    <li onclick="invertColors()">Expired milk 🥛</li>
+                    <li onclick="rotateEverything()">Broken toys 🧸</li>
+                    <li onclick="makeTextBigger()">Coal (but it's fake) ⚫</li>
+                </ul>
+            </div>
+
+            <div class="card" onclick="bounceCard(this); playSound('crash')">
+                <h3>🎄 Worst Christmas Songs</h3>
+                <button onclick="playAnnoyingMusic()" class="music-btn">🎵 PLAY ANNOYING MUSIC</button>
+                <p>Warning: This will hurt your ears! 🔊</p>
+            </div>
+
+            <div class="card floating" onclick="bounceCard(this); playSound('pop')">
+                <h3>🍪 Terrible Cookies</h3>
+                <div class="cookie-container">
+                    <div class="cookie" onclick="eatCookie(this)">🍪</div>
+                    <div class="cookie" onclick="eatCookie(this)">🍪</div>
+                    <div class="cookie" onclick="eatCookie(this)">🍪</div>
+                </div>
+                <p>Click cookies to make them disappear! (They taste awful)</p>
+            </div>
+        </section>
+
+        <section class="interactive-hell">
+            <h2 onclick="epilepsyMode()">🌈 INTERACTIVE NIGHTMARE ZONE 🌈</h2>
+            <div class="button-chaos">
+                <button onclick="makeEverythingBlink()" class="chaos-btn">BLINK EVERYTHING</button>
+                <button onclick="reverseText()" class="chaos-btn">REVERSE ALL TEXT</button>
+                <button onclick="makeTextRainbow()" class="chaos-btn">RAINBOW TEXT</button>
+                <button onclick="addMoreSantas()" class="chaos-btn">MORE SANTAS</button>
+                <button onclick="breakLayout()" class="chaos-btn">BREAK LAYOUT</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" onclick="footerChaos()">
+        <p>© 2024 Worst Christmas Website Ever | Made with 💔 and Bad Intentions</p>
+        <div class="reindeer-parade">🦌🦌🦌🦌🦌🦌🦌🦌</div>
+    </footer>
+
+    <div class="popup" id="annoying-popup">
+        <div class="popup-content">
+            <h3>🎅 SURPRISE! 🎅</h3>
+            <p>You've been CHRISTMAS PRANKED!</p>
+            <button onclick="closePopup()" class="close-btn">Close (if you can find it)</button>
+        </div>
+    </div>
+
+    <audio id="audio-player" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

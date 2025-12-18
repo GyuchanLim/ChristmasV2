@@ -1,0 +1,19 @@
+{
+  "name": "worst-christmas-website",
+  "version": "1.0.0",
+  "description": "The worst possible Christmas themed website ever created",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "start": "python3 -m http.server 3000"
+  },
+  "keywords": [
+    "christmas",
+    "terrible",
+    "annoying",
+    "worst",
+    "website"
+  ],
+  "author": "Christmas Chaos Creator",
+  "license": "MIT"
+}
