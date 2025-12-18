@@ -51,6 +51,60 @@ body {
     60% { transform: translateY(-15px) rotate(-5deg); }
 }
 
+.user-info {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.google-signin-btn {
+    background: #4285f4;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    animation: gentleShake 4s infinite;
+}
+
+.google-signin-btn:hover {
+    background: #357ae8;
+    transform: scale(1.05);
+    animation: wildShake 0.5s infinite;
+}
+
+.user-display {
+    background: rgba(0, 255, 0, 0.2);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #00ff00;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+.user-display span {
+    color: #ffffff;
+    font-weight: bold;
+    margin-right: 10px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.signout-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.signout-btn:hover {
+    background: #cc0000;
+    animation: shake 0.3s infinite;
+}
+
 .annoying-marquee {
     background: #ffff00;
     color: #ff0000;
@@ -79,7 +133,7 @@ body {
     border-radius: 50px;
     color: #000;
     transition: all 0.3s ease;
-    animation: wiggle 2s infinite;
+    animation: gentleShake 3s infinite;
 }
 
 @keyframes wiggle {
@@ -244,16 +298,32 @@ body {
 .cookie {
     font-size: 3rem;
     transition: all 0.3s ease;
-    animation: spin 2s linear infinite;
+    animation: cookieShake 1s ease-in-out infinite;
 }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+@keyframes cookieShake {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-5px) translateY(-3px); }
+    50% { transform: translateX(5px) translateY(3px); }
+    75% { transform: translateX(-3px) translateY(5px); }
+}
+
+@keyframes intenseCookieShake {
+    0%, 100% { transform: translateX(0) translateY(0) scale(1.5); }
+    10% { transform: translateX(-8px) translateY(-5px) scale(1.5); }
+    20% { transform: translateX(8px) translateY(5px) scale(1.5); }
+    30% { transform: translateX(-6px) translateY(8px) scale(1.5); }
+    40% { transform: translateX(6px) translateY(-8px) scale(1.5); }
+    50% { transform: translateX(-10px) translateY(-3px) scale(1.5); }
+    60% { transform: translateX(10px) translateY(3px) scale(1.5); }
+    70% { transform: translateX(-4px) translateY(6px) scale(1.5); }
+    80% { transform: translateX(4px) translateY(-6px) scale(1.5); }
+    90% { transform: translateX(-2px) translateY(2px) scale(1.5); }
 }
 
 .cookie:hover {
-    transform: scale(1.5) rotate(180deg);
+    transform: scale(1.5);
+    animation: intenseCookieShake 0.3s ease-in-out infinite;
 }
 
 .interactive-hell {
@@ -303,9 +373,30 @@ body {
     75% { transform: translateX(5px); }
 }
 
+@keyframes gentleShake {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-2px) translateY(-1px); }
+    50% { transform: translateX(2px) translateY(1px); }
+    75% { transform: translateX(-1px) translateY(2px); }
+}
+
+@keyframes wildShake {
+    0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    10% { transform: translateX(-10px) translateY(-5px) rotate(-2deg); }
+    20% { transform: translateX(10px) translateY(5px) rotate(2deg); }
+    30% { transform: translateX(-8px) translateY(8px) rotate(-1deg); }
+    40% { transform: translateX(8px) translateY(-8px) rotate(1deg); }
+    50% { transform: translateX(-12px) translateY(-3px) rotate(-3deg); }
+    60% { transform: translateX(12px) translateY(3px) rotate(3deg); }
+    70% { transform: translateX(-6px) translateY(6px) rotate(-1deg); }
+    80% { transform: translateX(6px) translateY(-6px) rotate(1deg); }
+    90% { transform: translateX(-3px) translateY(3px) rotate(-0.5deg); }
+}
+
 .chaos-btn:hover {
     background: #ff0000;
-    transform: scale(1.2) rotate(360deg);
+    transform: scale(1.2);
+    animation: wildShake 0.5s infinite;
 }
 
 .footer {
@@ -348,6 +439,8 @@ body {
     text-align: center;
     border: 5px solid #ffff00;
     animation: popupBounce 0.5s infinite alternate;
+    max-width: 500px;
+    width: 90%;
 }
 
 @keyframes popupBounce {
@@ -372,6 +465,79 @@ body {
     25% { transform: translateX(20px); }
     50% { transform: translateX(-20px); }
     75% { transform: translateX(10px); }
+}
+
+.christmas-message {
+    background: #ff0000;
+    color: #ffffff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: 3px solid #00ff00;
+    animation: pulse 1.5s infinite;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.math-input {
+    width: 300px;
+    max-width: 90%;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 3px solid #ffff00;
+    border-radius: 5px;
+    margin: 15px 0;
+    text-align: center;
+    background: #fff;
+    color: #000;
+    font-family: 'Courier New', monospace;
+}
+
+.popup-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.submit-btn, .give-up-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background: #00ff00;
+    color: #000;
+}
+
+.submit-btn:hover {
+    background: #00cc00;
+    animation: wildShake 0.3s infinite;
+}
+
+.give-up-btn {
+    background: #666;
+    color: #fff;
+}
+
+.give-up-btn:hover {
+    background: #999;
+    animation: gentleShake 0.5s infinite;
+}
+
+.math-feedback {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-height: 30px;
 }
 
 .snow-container {

@@ -3,6 +3,10 @@ let isPartyMode = false;
 let soundsEnabled = true;
 let chaosLevel = 0;
 
+// Google Authentication
+let googleUser = null;
+const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID'; // You'll need to replace this with your actual client ID
+
 // Sound effects using Web Audio API (annoying beeps and boops)
 function playSound(type) {
     if (!soundsEnabled) return;
@@ -102,13 +106,11 @@ function flashColors() {
     }, 100);
 }
 
-// Spin the entire page
-function spinPage() {
-    document.body.style.transform = 'rotate(360deg)';
-    document.body.style.transition = 'transform 2s';
+// Shake the entire page
+function shakePage() {
+    document.body.classList.add('screen-shake');
     setTimeout(() => {
-        document.body.style.transform = '';
-        document.body.style.transition = '';
+        document.body.classList.remove('screen-shake');
     }, 2000);
 }
 
@@ -170,7 +172,7 @@ function randomChaos() {
     const chaosActions = [
         () => shakeScreen(),
         () => flashColors(),
-        () => spinPage(),
+        () => shakePage(),
         () => makeItSnow(),
         () => invertColors(),
         () => makeTextBigger(),
@@ -340,47 +342,210 @@ function footerChaos() {
     }, 2000);
 }
 
-// Show annoying popup
+// Christmas message variables
+let christmasAttempts = 0;
+
+// Show Christmas message popup
 function showAnnoyingPopup() {
     const popup = document.getElementById('annoying-popup');
+    const christmasInput = document.getElementById('christmas-input');
+    const christmasFeedback = document.getElementById('christmas-feedback');
+    
+    christmasAttempts = 0;
+    christmasInput.value = '';
+    christmasFeedback.textContent = '';
+    
     popup.style.display = 'flex';
     playSound('ho-ho-ho');
+    
+    // Focus on input after a short delay
+    setTimeout(() => {
+        christmasInput.focus();
+    }, 500);
+    
+    // Add Enter key support
+    christmasInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            checkChristmasMessage();
+        }
+    });
 }
 
-// Close popup (but make it difficult)
-function closePopup() {
-    const popup = document.getElementById('annoying-popup');
-    const button = popup.querySelector('.close-btn');
+// Check Christmas message
+function checkChristmasMessage() {
+    const christmasInput = document.getElementById('christmas-input');
+    const christmasFeedback = document.getElementById('christmas-feedback');
+    const userMessage = christmasInput.value.trim();
     
-    // Move the button around a few times before actually closing
-    let moveCount = 0;
-    const moveButton = () => {
-        if (moveCount < 3) {
-            button.style.position = 'absolute';
-            button.style.left = Math.random() * 200 + 'px';
-            button.style.top = Math.random() * 100 + 'px';
-            moveCount++;
-            setTimeout(moveButton, 1000);
-        } else {
+    christmasAttempts++;
+    
+    if (!userMessage) {
+        christmasFeedback.textContent = '❌ Please type something!';
+        christmasFeedback.style.color = '#ff0000';
+        playSound('crash');
+        return;
+    }
+    
+    // Check if message matches "Merry Christmas!" (case insensitive)
+    if (userMessage.toLowerCase() === 'merry christmas!') {
+        christmasFeedback.textContent = '🎉 Perfect! You have Christmas spirit! You may escape...';
+        christmasFeedback.style.color = '#00ff00';
+        playSound('jingle');
+        
+        setTimeout(() => {
+            const popup = document.getElementById('annoying-popup');
             popup.style.display = 'none';
-            button.style.position = '';
-            button.style.left = '';
-            button.style.top = '';
-            moveCount = 0;
+        }, 2000);
+    } else {
+        const encouragements = [
+            '❌ Wrong! Type exactly "Merry Christmas!"',
+            '❌ Nope! Check your spelling and punctuation!',
+            '❌ Still wrong! Capital M and C, exclamation mark!',
+            '❌ Are you even trying to be festive?',
+            '❌ Come on, it\'s just "Merry Christmas!"'
+        ];
+        
+        christmasFeedback.textContent = encouragements[Math.min(christmasAttempts - 1, encouragements.length - 1)];
+        christmasFeedback.style.color = '#ff0000';
+        playSound('crash');
+        
+        // Shake the input field
+        christmasInput.style.animation = 'wildShake 0.5s';
+        setTimeout(() => {
+            christmasInput.style.animation = '';
+        }, 500);
+        
+        // After 3 wrong attempts, give a hint
+        if (christmasAttempts >= 3) {
+            christmasFeedback.textContent += ' (Hint: Copy and paste "Merry Christmas!")';
         }
-    };
-    moveButton();
+    }
+}
+
+// Give up function
+function giveUp() {
+    const christmasFeedback = document.getElementById('christmas-feedback');
+    christmasFeedback.textContent = '🏳️ You hate Christmas! Bah humbug! The answer was "Merry Christmas!"';
+    christmasFeedback.style.color = '#ffff00';
+    playSound('ho-ho-ho');
+    
+    setTimeout(() => {
+        const popup = document.getElementById('annoying-popup');
+        popup.style.display = 'none';
+    }, 3000);
+}
+
+// Google Authentication Functions
+function initializeGoogleAuth() {
+    if (typeof google !== 'undefined' && google.accounts) {
+        // Initialize Google Identity Services
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: handleCredentialResponse,
+            auto_select: false,
+            cancel_on_tap_outside: false
+        });
+
+        // Render the sign-in button
+        const signInButton = document.getElementById('google-signin');
+        if (signInButton) {
+            signInButton.onclick = () => {
+                google.accounts.id.prompt();
+                playSound('jingle');
+            };
+        }
+
+        // Check if user is already signed in
+        checkExistingAuth();
+    } else {
+        // Retry initialization after a short delay
+        setTimeout(initializeGoogleAuth, 1000);
+    }
+}
+
+function handleCredentialResponse(response) {
+    try {
+        // Decode the JWT token to get user info
+        const payload = JSON.parse(atob(response.credential.split('.')[1]));
+        
+        googleUser = {
+            email: payload.email,
+            name: payload.name,
+            picture: payload.picture
+        };
+        
+        displayUserInfo();
+        playSound('ho-ho-ho');
+        
+        // Show a Christmas greeting with their email
+        setTimeout(() => {
+            alert(`🎅 Ho ho ho! Welcome to Christmas, ${googleUser.email}! 🎄`);
+        }, 500);
+        
+    } catch (error) {
+        console.error('Error handling credential response:', error);
+        alert('🎅 Oops! Santa\'s authentication elves are having trouble! 🎄');
+    }
+}
+
+function displayUserInfo() {
+    const signInButton = document.getElementById('google-signin');
+    const userDisplay = document.getElementById('user-display');
+    const userEmail = document.getElementById('user-email');
+    
+    if (googleUser && signInButton && userDisplay && userEmail) {
+        signInButton.style.display = 'none';
+        userDisplay.style.display = 'inline-block';
+        userEmail.textContent = `🎅 ${googleUser.email} joined Christmas! 🎄`;
+    }
+}
+
+function signOut() {
+    googleUser = null;
+    
+    const signInButton = document.getElementById('google-signin');
+    const userDisplay = document.getElementById('user-display');
+    
+    if (signInButton && userDisplay) {
+        signInButton.style.display = 'inline-block';
+        userDisplay.style.display = 'none';
+    }
+    
+    playSound('crash');
+    alert('🎅 Bah humbug! You left Christmas! 🎄');
+}
+
+function checkExistingAuth() {
+    // This is a simplified check - in a real app you'd check for stored tokens
+    // For demo purposes, we'll just show the sign-in button
+    const signInButton = document.getElementById('google-signin');
+    if (signInButton) {
+        signInButton.style.display = 'inline-block';
+    }
 }
 
 // Auto-trigger some chaos on page load
 window.addEventListener('load', () => {
+    // Initialize Google Auth
+    initializeGoogleAuth();
+    
     setTimeout(() => {
         makeItSnow();
     }, 2000);
     
-    setTimeout(() => {
-        showAnnoyingPopup();
-    }, 10000);
+    // Random popup function
+    function scheduleRandomPopup() {
+        // Random delay between 10-45 seconds
+        const randomDelay = Math.random() * 35000 + 10000;
+        setTimeout(() => {
+            showAnnoyingPopup();
+            // Schedule next random popup
+            scheduleRandomPopup();
+        }, randomDelay);
+    }
+    
+    // Start the random popup cycle
+    scheduleRandomPopup();
     
     // Random chaos every 30 seconds
     setInterval(() => {
@@ -390,10 +555,12 @@ window.addEventListener('load', () => {
     }, 30000);
 });
 
-// Add click sound to everything
-document.addEventListener('click', () => {
-    if (Math.random() > 0.5) {
-        playSound('pop');
+// Add click sound to buttons only
+document.addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON') {
+        if (Math.random() > 0.5) {
+            playSound('pop');
+        }
     }
 });
 

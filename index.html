@@ -8,12 +8,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
     <div class="snow-container"></div>
     
     <header class="header">
         <h1 class="title" onclick="shakeScreen()">🎅 MERRY CHRISTMAS!!! 🎅</h1>
+        <div class="user-info" id="user-info">
+            <div id="google-signin" class="google-signin-btn">🎅 Sign in with Google to join Christmas!</div>
+            <div id="user-display" class="user-display" style="display: none;">
+                <span id="user-email"></span>
+                <button onclick="signOut()" class="signout-btn">Sign Out</button>
+            </div>
+        </div>
         <marquee class="annoying-marquee" onclick="playSound('ho-ho-ho')">
             🎄 HO HO HO! CLICK EVERYTHING! 🎄 WORST WEBSITE EVER! 🎄 MERRY CHRISTMAS! 🎄
         </marquee>
@@ -21,7 +29,7 @@
 
     <nav class="nav">
         <button class="nav-btn" onclick="flashColors(); playSound('jingle')">🎁 GIFTS</button>
-        <button class="nav-btn" onclick="spinPage(); playSound('sleigh')">🛷 SANTA'S SLEIGH</button>
+        <button class="nav-btn" onclick="shakePage(); playSound('sleigh')">🛷 SANTA'S SLEIGH</button>
         <button class="nav-btn" onclick="makeItSnow(); playSound('wind')">❄️ SNOW</button>
         <button class="nav-btn" onclick="partyMode(); playSound('party')">🎉 PARTY MODE</button>
     </nav>
@@ -80,9 +88,17 @@
 
     <div class="popup" id="annoying-popup">
         <div class="popup-content">
-            <h3>🎅 SURPRISE! 🎅</h3>
-            <p>You've been CHRISTMAS PRANKED!</p>
-            <button onclick="closePopup()" class="close-btn">Close (if you can find it)</button>
+            <h3>🎅 CHRISTMAS SPIRIT CHECK! 🎅</h3>
+            <p>Type the magic words to escape:</p>
+            <div class="christmas-message">
+                Type: <strong>"Merry Christmas!"</strong>
+            </div>
+            <input type="text" id="christmas-input" placeholder="Type here..." class="math-input">
+            <div class="popup-buttons">
+                <button onclick="checkChristmasMessage()" class="submit-btn">Submit</button>
+                <button onclick="giveUp()" class="give-up-btn">I Hate Christmas</button>
+            </div>
+            <div id="christmas-feedback" class="math-feedback"></div>
         </div>
     </div>
 

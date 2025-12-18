@@ -7,7 +7,7 @@ This is intentionally the worst possible Christmas-themed website, designed to b
 - 🎅 **Santa Emoji Cursor**: Custom cursor that changes to different Christmas emojis on hover/active states
 - 🔊 **Annoying Sound Effects**: Every interaction triggers Web Audio API generated sounds
 - 📱 **Terrible UX**: Intentionally bad design choices that are annoying but don't break functionality
-- 🎨 **Visual Chaos**: Screen shakes, color flashing, spinning animations, and more
+- 🎨 **Visual Chaos**: Screen shakes, color flashing, shaking animations, and more
 - ❄️ **Interactive Elements**: Falling snow, dancing Santas, moving buttons, and popup surprises
 - 🎵 **"Music"**: Annoying beep sequences that pass for Christmas music
 - 🎮 **Easter Eggs**: Konami code activation for ultimate chaos mode
